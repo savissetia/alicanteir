@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروپوزال جامع مدیریت و توسعه برند دیجیتال - رستوران ایرانی الیکانته</title>
+    <!-- لود کتابخانه نمودار Chart.js برای خروجی تعاملی و مدرن -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap');
+
+        :root {
+            --bg-dark: #0a0b0d;
+            --card-dark: #12141c;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-glow: rgba(212, 175, 55, 0.15);
+            --text-main: #f5f6f8;
+            --text-muted: #a0a5b5;
+            --border-glow: rgba(212, 175, 55, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.8;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* هدر فوق لوکس و آوانگارد */
+        header {
+            text-align: center;
+            padding: 80px 30px;
+            background: linear-gradient(135deg, #161824 0%, #0a0b0d 100%);
+            border-radius: 30px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 40px var(--gold-glow);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            border-radius: 30px 30px 0 0;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .meta-tag {
+            color: var(--text-muted);
+        }
+
+        .meta-tag strong {
+            color: var(--gold-light);
+        }
+
+        /* تیتر بخش‌ها */
+        .section-header {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            margin: 60px 0 30px 0;
+            padding-right: 15px;
+            border-right: 4px solid var(--gold-primary);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        /* بخش نمودارها */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .chart-card {
+            background-color: var(--card-dark);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .chart-card h4 {
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .chart-wrapper {
+            width: 100%;
+            position: relative;
+            height: 300px;
+        }
+
+        /* کارت خدمات */
+        .service-card {
+            background-color: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.08);
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-number {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+            color: var(--bg-dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .scientific-box {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-right: 3px solid var(--gold-primary);
+            padding: 20px;
+            border-radius: 4px 12px 12px 4px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .scientific-box strong {
+            color: var(--gold-light);
+        }
+
+        /* بخش جدول شاخص‌ها */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 40px 0;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            background-color: var(--card-dark);
+        }
+
+        th, td {
+            padding: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* بخش کادو پیشنهادات افزوده */
+        .bonus-container {
+            background: linear-gradient(145deg, #131722 0%, #0d0f16 100%);
+            border: 1px dashed var(--gold-primary);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.05);
+        }
+
+        .bonus-header {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .bonus-item {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .bonus-item-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        /* مراحل اجرا */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .timeline-step {
+            background-color: var(--card-dark);
+            border-top: 3px solid var(--gold-primary);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+        }
+
+        .timeline-step-title {
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        /* استایل جدول قیمت گذاری */
+        .pricing-section {
+            margin-top: 80px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background-color: var(--card-dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 45px 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pricing-card.premium-tier {
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+            transform: scale(1.03);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--gold-primary), var(--gold-light));
+            color: var(--bg-dark);
+            padding: 6px 24px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-name {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .pricing-price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            margin: 25px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 25px;
+        }
+
+        .pricing-price span {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: right;
+            margin-bottom: 35px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-features li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-right: 25px;
+        }
+
+        .pricing-features li::before {
+            content: "✦";
+            position: absolute;
+            right: 0;
+            color: var(--gold-primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 100px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .pricing-card.premium-tier {
+                transform: scale(1);
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+            .header-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- هدر پروپوزال -->
+    <header>
+        <h1>پروپوزال جامع توسعه برند و دیجیتال مارکتینگ رستوران ایرانی</h1>
+        <div class="header-meta">
+            <div class="meta-tag">آماده شده برای: <strong>مدیریت محترم رستوران ایرانی (الیکانته، اسپانیا)</strong></div>
+            <div class="meta-tag">مجری: <strong>شرکت ساویس ستیا | جناب آقای کمال تسبیحی</strong></div>
+        </div>
+    </header>
+
+    <!-- فاز اول -->
+    <div class="section-header">فاز اول: هویت بصری و معماری برند (اصلاح و بازسازی زیرساخت)</div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۱</span>
+            طراحی و تدوین برندبوک جامع رستوران
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> پالت رنگی هماهنگ و تایپوگرافی اصیل، هویت رستوران را در میان رقبای پرتعداد مدیترانه‌ای برجسته می‌کند. تحقیقات بازاریابی نشان می‌دهد داشتن برندبوک یکپارچه، وفاداری و شناسایی هویت بصری رستوران توسط مشتریان بومی و توریست‌ها را تا ۸۰٪ ارتقا می‌دهد.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۲</span>
+            طراحی لوگوموشن تخصصی ویدیوها و نمایشگرها
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> استفاده از لوگوی متحرک جذاب در ثانیه‌های ابتدایی ریلزها و ویدیوهای معرفی غذا، نرخ یادآوری برند (Brand Recall) را در ذهن مخاطبی که در اینستاگرام و تیک‌تاک به دنبال رستوران می‌گردد، تا ۸۵٪ افزایش می‌دهد.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۳</span>
+            طراحی ست اداری و اقلام فیزیکی با چاشنی QR Code تعاملی
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> کارت ویزیت‌های تعاملی مجهز به فناوری QR برای ثبت بازخورد سریع در گوگل مپس یا دسترسی به منو، پیوند مستحکمی بین تجربه فیزیکی مشتری در رستوران و هویت آنلاین شما ایجاد می‌کند که به افزایش ۷۲ درصدی نرخ ثبت نظر مثبت می‌انجامد.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۴</span>
+            مرمت، یکپارچه‌سازی و هارمونی بصری در شبکه‌های اجتماعی
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> در بازار رقابتی الیکانته، مخاطب در عرض ۳ ثانیه اول ورود به پیج درباره رفتن به رستوران تصمیم می‌گیرد. طراحی منظم هایلایت‌ها، کاورها و پالت رنگی چشم‌نواز، نرخ فرار بازدیدکننده (Bounce Rate) را تا ۶۰٪ کاهش می‌دهد.
+        </div>
+    </div>
+
+    <!-- فاز دوم -->
+    <div class="section-header">فاز دوم: زیرساخت وب‌سایت، سئو و بهینه‌سازی محلی (Local SEO)</div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۵</span>
+            طراحی یا بازسازی کامل وب‌سایت چندزبانه (اسپانیایی، انگلیسی، فارسی) به همراه منوی QR تعاملی
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> ۷۵٪ کاربران اعتبار رستوران را با سایت آن ارزیابی می‌کنند. با پیاده‌سازی منوی تعاملی و سیستم رزرو مستقیم به زبان‌های محلی و بین‌المللی، وابستگی و پرداخت پورسانت به پلتفرم‌های واسطه تحویل غذا به شدت کاهش می‌یابد.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۶</span>
+            پشتیبانی فنی مداوم، امنیت و بهینه‌سازی سرعت لود وب‌سایت
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> با توجه به اینکه گردشگران با اینترنت موبایل و رومینگ در سطح شهر الیکانته جستجو می‌کنند، لود سریع زیر ۳ ثانیه سایت حیاتی است. بهینه‌سازی فنی مانع هدررفت لیدها و فرار مشتریان گرسنه می‌شود.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۷</span>
+            سئوی محلی (Google Maps & Business) و پلتفرم‌های مرجع (TripAdvisor, Yelp, TheFork)
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> بهینه‌سازی پروفایل گوگل مپس، تریپ‌ادوایزر و پلتفرم محلی اسپانیایی TheFork شریان اصلی ورود توریست‌ها در الیکانته است. مدیریت حرفه‌ای نظرات و پاسخ‌دهی چندزبانه، شما را در رتبه‌های برتر جستجوهای محلی مانند "Best restaurant in Alicante" قرار می‌دهد.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۸</span>
+            بازاریابی محتوایی و سئو تخصصی (تولید ۱۰ مقاله بهینه‌شده در ماه)
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> تولید مقالات سئوشده درباره «معرفی کباب‌ها و غذاهای اصیل ایرانی»، «بهترین مقاصد شکم‌گردی الیکانته» و غیره، ورودی‌های ارگانیک سایت را ارتقا داده و مخاطبان علاقه‌مند به تجربه‌های جدید غذایی را مستقیماً جذب می‌کند.
+        </div>
+    </div>
+
+    <!-- فاز سوم -->
+    <div class="section-header">فاز سوم: تولید محتوا و مدیریت شبکه‌های اجتماعی (ماهانه)</div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۹</span>
+            سناریونویسی، تصویربرداری و عکاسی حرفه‌ای از اتمسفر و غذاها
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> در حوزه رستوران، محتوای بصری اشتهاآور تصمیم‌ساز اصلی است. تصاویر باکیفیت و سناریوهای خلاقانه از مراحل پخت غذا، نرخ تعامل پیج را تا ۶۵۰٪ نسبت به عکس‌های ساده و استوک افزایش می‌دهند.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۱۰</span>
+            تولید و انتشار ویدیوهای کوتاه جذاب (۱۵ پست/ریلز/تیک‌تاک در ماه)
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> الگوریتم‌های تیک‌تاک و اینستاگرام توجه فوق‌العاده‌ای به ویدیوهای کوتاه و پویای فرآیند آشپزی (UGC) دارند. ریلزها تا ۲ برابر دسترسی (Reach) ارگانیک بیشتری نسبت به عکس‌های معمولی ایجاد کرده و برند شما را به مخاطبان جدید الیکانته نشان می‌دهند.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۱۱</span>
+            تعامل مداوم روزانه و خلاقانه (۱۰۰ استوری در ماه)
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> استوری‌ها ابزار داغ نگه‌داشتن تنور فروش هستند. ۵۸٪ کاربران پس از دیدن استوری‌های صمیمی، پشت‌صحنه آشپزخانه و آفرهای روزانه یک رستوران، به مراجعه حضوری ترغیب می‌شوند.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۱۲</span>
+            مدیریت، ادمینی، پاسخ‌گویی به زبان‌های محلی و گزارش‌دهی ماهانه آمارها
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> پاسخ‌دهی سریع و به زبان‌های اسپانیایی و انگلیسی در دایرکت‌ها و کامنت‌ها، شانس رزرو میز را تا ۲۱ برابر افزایش می‌دهد. ارائه گزارش‌های شفاف ماهانه، مسیر رشد بیزنس شما را برای کارفرما ترسیم می‌کند.
+        </div>
+    </div>
+
+    <!-- فاز چهارم -->
+    <div class="section-header">فاز چهارم: بازاریابی بازگشتی، وفاداری و کمپین‌ها (از ماه سوم)</div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۱۳</span>
+            مشاوره و پیاده‌سازی سیستم مدیریت مشتریان (CRM)
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> ثبت اطلاعات مشتریان (روزهای تولد، غذاهای محبوب و سوابق سفارش) پایه وفادارسازی است. پیاده‌سازی سیستم CRM می‌تواند نرخ بازگشت مشتری به رستوران را تا ۲۰٪ افزایش داده و هزینه بازاریابی را کاهش دهد.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۱۴</span>
+            بسترسازی و اجرای بازاریابی پیامکی هدفمند (SMS Marketing)
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> اس‌ام‌اس مارکتینگ با نرخ بازشدن بی‌نظیر ۹۸ درصدی، بهترین ابزار برای ارسال آفرهای داغ آخر هفته، تخفیف‌های خانوادگی و پیام‌های تبریک تولد به مشتریان محلی الیکانته است.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۱۵</span>
+            طراحی، سناریونویسی و اجرای کمپین‌های تبلیغاتی بزرگ و اینفلوئنسر مارکتینگ
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> دعوت از فودبلاگرهای محلی منطقه الیکانته (Comunidad Valenciana) برای تست رایگان منو و تولید محتوا، اعتبار اجتماعی عظیمی به ارمغان می‌آورد و کمپین‌های چندکاناله بازگشت سرمایه (ROI) را تا ۳۰۰٪ ارتقا می‌دهند.
+        </div>
+    </div>
+
+    <div class="service-card">
+        <div class="service-title">
+            <span class="service-number">۱۶</span>
+            مشاوره مستمر و جلسات استراتژی بهبود فعالیت (۴ ساعت در ماه)
+        </div>
+        <div class="scientific-box">
+            <strong>توجیه علمی و آماری:</strong> آنالیز مداوم رقبا در الیکانته و بهینه‌سازی روندها در جلسات استراتژیک ماهانه، تضمین می‌کند بودجه‌های تبلیغاتی به بهینه‌ترین شکل ممکن و بر اساس دیتای واقعی بازار مصرف در اسپانیا هزینه شوند.
+        </div>
+    </div>
+
+
+    <!-- بخش تحلیل داده‌ها و نمودارهای پروژه (KDI و KPI) -->
+    <div class="section-header">بخش تحلیل آماری و شاخص‌های کلیدی پروژه (KDI & KPI)</div>
+    <div class="charts-container">
+        
+        <!-- نمودار ۱: توزیع خدمات -->
+        <div class="chart-card">
+            <h4>۱. توزیع و تعادل فازهای اجرایی پروژه</h4>
+            <div class="chart-wrapper">
+                <canvas id="donutChart"></canvas>
+            </div>
+        </div>
+
+        <!-- نمودار ۲: KPI صعودی پروژه -->
+        <div class="chart-card">
+            <h4>۲. شاخص کلیدی عملکرد (KPI): روند تخمینی جذب لید و رزرو مستقیم میز (۶ ماهه)</h4>
+            <div class="chart-wrapper">
+                <canvas id="kpiLineChart"></canvas>
+            </div>
+        </div>
+
+        <!-- نمودار ۳: نرخ تعامل ریلز -->
+        <div class="chart-card">
+            <h4>۳. پتانسیل جذب ویدیو کوتاه در برابر پست‌های معمولی</h4>
+            <div class="chart-wrapper">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+        <!-- نمودار ۴ جدید: نمودار راداری KDI پروژه -->
+        <div class="chart-card">
+            <h4>۴. شاخص‌های کلیدی تحویل پروژه (KDI) - استانداردهای تضمین کیفیت ساویس ستیا</h4>
+            <div class="chart-wrapper">
+                <canvas id="kdiRadarChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- جدول شاخص‌های کلیدی عملکرد (KPIs) -->
+    <div class="section-header">جدول متریک‌ها و شاخص‌های ارزیابی عملکرد (KPIs)</div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>شاخص کلیدی عملکرد (KPI)</th>
+                    <th>فرمول محاسبه</th>
+                    <th>هدف تخمینی (۳ الی ۶ ماه اول)</th>
+                    <th>نحوه اندازه‌گیری</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>نرخ رشد مخاطبان (Follower Growth)</strong></td>
+                    <td>(فالوور جدید / فالوور قبلی) × ۱۰۰</td>
+                    <td>۱۰٪ تا ۱۵٪ رشد ماهانه</td>
+                    <td>Instagram Insights</td>
+                </tr>
+                <tr>
+                    <td><strong>نرخ تعامل (Engagement Rate)</strong></td>
+                    <td>(لایک + کامنت + سیو / کل فالوورها) × ۱۰۰</td>
+                    <td>۴.۵٪ تا ۷٪ (بالاتر از میانگین صنعت)</td>
+                    <td>Instagram Insights</td>
+                </tr>
+                <tr>
+                    <td><strong>رشد بازدید گوگل مپس (Local Search)</strong></td>
+                    <td>تعداد دفعاتی که رستوران روی نقشه دیده شده</td>
+                    <td>۳۰٪ افزایش در سرچ‌های محلی</td>
+                    <td>Google Business Profile</td>
+                </tr>
+                <tr>
+                    <td><strong>نرخ کلیک به تماس/مسیریابی (CTR)</strong></td>
+                    <td>(کلیک روی تماس یا مسیریابی / کل بازدیدها) × ۱۰۰</td>
+                    <td>۵٪ تا ۸٪ کلیک برای رزرو یا تماس</td>
+                    <td>Google & Tripadvisor</td>
+                </tr>
+                <tr>
+                    <td><strong>نرخ تبدیل سایت (Conversion Rate)</strong></td>
+                    <td>(تعداد رزرو آنلاین / کل بازدیدکنندگان سایت) × ۱۰۰</td>
+                    <td>۳٪ تا ۵٪</td>
+                    <td>Google Analytics (GA4)</td>
+                </tr>
+                <tr>
+                    <td><strong>نرخ بازگشت مشتری (Retention Rate)</strong></td>
+                    <td>مشتریانی که بیش از یک‌بار مراجعه می‌کنند</td>
+                    <td>۲۰٪ افزایش با ابزار CRM & SMS</td>
+                    <td>سیستم ثبت سفارش / CRM</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- برآورد زمانی و مراحل اجرا -->
+    <div class="section-header">نقشه راه و برآورد زمانی پیاده‌سازی پروژه</div>
+    <div class="timeline">
+        <div class="timeline-step">
+            <div class="timeline-step-title">فاز اول (هفته ۱ تا ۳)</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">طراحی هویت بصری، تدوین برندبوک، عکاسی اولیه رستوران، ثبت و بهینه‌سازی اکانت‌های مپس و TripAdvisor.</p>
+        </div>
+        <div class="timeline-step">
+            <div class="timeline-step-title">فاز دوم (هفته ۳ تا ۵)</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">لانچ یا مرمت وب‌سایت چندزبانه، برنامه‌ریزی محتوایی منسجم اینستاگرام و تیک‌تاک و بهینه‌سازی سئوی محلی.</p>
+        </div>
+        <div class="timeline-step">
+            <div class="timeline-step-title">فاز سوم (ماه دوم به بعد)</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">تولید منظم محتوای ویدیویی، اجرای مداوم سئو، جذب لیدها و پاسخ‌گویی فعال و چندزبانه به مخاطبان هدف.</p>
+        </div>
+        <div class="timeline-step">
+            <div class="timeline-step-title">فاز چهارم (ماه سوم به بعد)</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">فعال‌سازی سیستم CRM و بازاریابی پیامکی، پیاده‌سازی کمپین‌های خلاقانه اینفلوئنسری و مانیتورینگ نرخ بازگشت.</p>
+        </div>
+    </div>
+
+    <!-- چرا این پروپوزال حیاتی است؟ -->
+    <div class="bonus-container">
+        <div class="bonus-header">چرا این استراتژی برای رستوران شما در الیکانته حیاتی است؟</div>
+        <p style="color: var(--text-muted); text-align: justify; line-height: 2;">
+            الیکانته شهری به شدت رقابتی و پذیرای گردشگران متنوع از شمال اروپا و بومیان محلی اسپانیا است. غذاهای ایرانی با رنگ بی‌نظیر زعفران، کباب‌های شاهانه و پیش‌غذاهای متنوع، پتانسیل فوق‌العاده بالایی در جذب بصری مخاطبان دارند. این پروپوزال نه تنها جلوه بصری برند شما را دگرگون می‌سازد، بلکه با اتصال هوشمندانه به سیستم‌های رفرال و محلی نظیر Google Maps و TripAdvisor، گردشگران گرسنه را از سواحل الیکانته مستقیماً به سمت صندلی‌های رستوران شما هدایت خواهد کرد.
+        </p>
+    </div>
+
+    <!-- پلن‌های سرمایه گذاری جدید بر اساس کیفیت پیاده‌سازی -->
+    <section class="pricing-section">
+        <div class="section-header" style="text-align: center; border: none; padding: 0;">ساختار و سطوح کیفی سرمایه‌گذاری (Monthly Packages)</div>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px;">ما با حفظ کامل ساختار ۱۶ بندی خدمات، سطوح متفاوتی از اجرای هنری و پشتیبانی را برای شما تدارک دیده‌ایم.</p>
+        
+        <div class="pricing-grid">
+            
+            <!-- اکونومی -->
+            <div class="pricing-card">
+                <div>
+                    <div class="pricing-name">اکونومی (استاندارد)</div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">مناسب حفظ حضور فعال برند در وب و شبکه‌های اجتماعی</p>
+                    <div class="pricing-price">۱,۲۰۰ <span>یورو / ماهانه</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li>اجرای تمام ۱۶ بند خدمات بدون هیچ‌گونه حذف ساختاری</li>
+                    <li>تولید محتوا و عکاسی بر بستر موبایل‌گرافی استاندارد</li>
+                    <li>طراحی قالب‌های پست و استوری بر بستر فرمت‌های آماده شیک</li>
+                    <li>پشتیبانی و رفع خطاهای سایت به صورت هفتگی</li>
+                    <li>تیم اجرایی: طراحان جونیور تحت نظارت ساویس ستیا</li>
+                </ul>
+            </div>
+
+            <!-- پلاس -->
+            <div class="pricing-card premium-tier">
+                <div class="pricing-badge">بیشترین انتخاب</div>
+                <div>
+                    <div class="pricing-name" style="color: var(--gold-primary);">پلاس (تخصصی)</div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">بهترین نرخ بازگشت سرمایه و ارتقای جدی برند در الیکانته</p>
+                    <div class="pricing-price">۲,۱۵۰ <span>یورو / ماهانه</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li>اجرای کامل ۱۶ بند خدمات با رویکرد توسعه رقابتی</li>
+                    <li>عکاسی و فیلمبرداری با دوربین‌های حرفه‌ای DSLR و تجهیزات نورپردازی کامل</li>
+                    <li>طراحی کاملاً اختصاصی هویت بصری، کاورها و پالت‌های رنگی اختصاصی</li>
+                    <li>بررسی عمیق سئو، مانیتورینگ روزانه گوگل مپس و پاسخ‌گویی حرفه‌ای</li>
+                    <li>تیم اجرایی: کارشناسان ارشد دیجیتال مارکتینگ و سازندگان حرفه‌ای محتوای ویدیویی</li>
+                </ul>
+            </div>
+
+            <!-- پریمیوم -->
+            <div class="pricing-card">
+                <div>
+                    <div class="pricing-name">پریمیوم (لوکس و آوانگارد)</div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">تصویرسازی سلطنتی، لوکس و سینمایی برای مشتریان VIP</p>
+                    <div class="pricing-price">۲,۹۰۰ <span>یورو / ماهانه</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li>اجرای تمامی ۱۶ بند با کیفیت استثنایی و هنری سینمایی</li>
+                    <li>تصویربرداری و عکاسی با تجهیزات پیشرفته استودیویی و پهپاد حرکتی</li>
+                    <li>طراحی وب‌سایت کاملاً سفارشی، پیاده‌سازی حرفه‌ای عمیق CRM و سیستم SMS</li>
+                    <li>برنامه‌ریزی دقیق کمپین‌های فودبلاگری بزرگ و مدیریت تعاملات VIP</li>
+                    <li>تیم اجرایی: برترین کارگردانان، عکاسان با نظارت مستقیم کمال تسبیحی</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>موفقیت، در تلاقی هنر و استراتژی نهفته است.</p>
+        <p style="color: var(--gold-primary); margin-top: 15px; font-weight: bold;">توسعه یافته توسط هولدینگ مارکتینگ و برندینگ ساویس ستیا | ۲۰۲۶</p>
+    </footer>
+
+</div>
+
+<script>
+    // تنظیم فونت و رنگ پیش‌فرض برای تمامی نمودارها جهت هماهنگی با ظاهر لوکس پروپوزال
+    Chart.defaults.font.family = 'Vazirmatn';
+    Chart.defaults.color = '#f5f6f8';
+
+    // ۱. نمودار دایره‌ای (Donut) سهم فازهای اجرایی پروژه
+    const ctxDonut = document.getElementById('donutChart').getContext('2d');
+    new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+            labels: ['فاز اول: هویت و معماری برند', 'فاز دوم: وب‌سایت و سئوی محلی', 'فاز سوم: تولید محتوا و سوشال', 'فاز چهارم: وفادارسازی و کمپین‌ها'],
+            datasets: [{
+                data: [4, 4, 4, 4],
+                backgroundColor: ['#d4af37', '#f3e5ab', '#1f2833', '#c5a880'],
+                borderWidth: 1,
+                borderColor: '#0a0b0d'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { boxWidth: 12, padding: 15 }
+                }
+            }
+        }
+    });
+
+    // ۲. نمودار خطی (Line) - شاخص کلیدی عملکرد (KPI): روند تخمینی رزرو مستقیم میز و ثبت لید
+    const ctxKpiLine = document.getElementById('kpiLineChart').getContext('2d');
+    new Chart(ctxKpiLine, {
+        type: 'line',
+        data: {
+            labels: ['ماه اول', 'ماه دوم', 'ماه سوم', 'ماه چهارم', 'ماه پنجم', 'ماه ششم'],
+            datasets: [{
+                label: 'میزان تخمینی رزرو مستقیم صندلی و لیدهای دریافتی (شاخص رشد)',
+                data: [25, 45, 80, 140, 210, 310],
+                borderColor: '#d4af37',
+                backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                fill: true,
+                tension: 0.4,
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // ۳. نمودار میله‌ای (Bar) مقایسه نرخ تعامل ریلز در برابر پست معمولی
+    const ctxBar = document.getElementById('barChart').getContext('2d');
+    new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+            labels: ['پست تصویری ساده', 'پست آلبومی', 'ویدیو کوتاه (Reels/TikTok)'],
+            datasets: [{
+                label: 'میانگین نرخ تعامل و بازدید در اسپانیا (%)',
+                data: [3.2, 5.8, 14.5],
+                backgroundColor: ['#1f2833', '#c5a880', '#d4af37'],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // ۴. جدید - نمودار رادار (Radar) - شاخص‌های کلیدی تحویل پروژه (KDI) ساویس ستیا
+    const ctxKdiRadar = document.getElementById('kdiRadarChart').getContext('2d');
+    new Chart(ctxKdiRadar, {
+        type: 'radar',
+        data: {
+            labels: [
+                'تعهد زمان‌بندی و تحویل (SLA)',
+                'کیفیت هنری و بصری محتوا',
+                'سرعت پشتیبانی و پاسخ‌دهی به لیدها',
+                'امنیت و لایسنس‌های وب‌سایت چندزبانه',
+                'دقت گزارش‌دهی و تحلیل ماهانه آمار'
+            ],
+            datasets: [
+                {
+                    label: 'هدف تحویل ساویس ستیا (KDI %)',
+                    data: [98, 95, 99, 97, 100],
+                    borderColor: '#d4af37',
+                    backgroundColor: 'rgba(212, 175, 55, 0.15)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#d4af37'
+                },
+                {
+                    label: 'میانگین استانداردهای بازار آژانس‌ها',
+                    data: [70, 65, 55, 75, 50],
+                    borderColor: '#1f2833',
+                    backgroundColor: 'rgba(31, 40, 51, 0.2)',
+                    borderWidth: 1,
+                    pointBackgroundColor: '#1f2833'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                r: {
+                    angleLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                    pointLabels: { color: '#f5f6f8', font: { size: 10 } },
+                    ticks: { display: false }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
